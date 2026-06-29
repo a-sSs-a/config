@@ -1,0 +1,206 @@
+
+/* Colors (gruvbox) */
+@define-color black	#251c18;
+@define-color red	#cc241d;
+@define-color green	#98971a;
+@define-color yellow	#d79921;
+@define-color blue	#458588;
+@define-color purple	#b16286;
+@define-color aqua	#689d6a;
+@define-color gray	#a89984;
+@define-color brgray	#928374;
+@define-color brred	#fb4934;
+@define-color brgreen	#b8bb26;
+@define-color bryellow	#db844b;      /*keyboard*/
+@define-color brblue	#83b4aa;
+@define-color brpurple	#d3869b;
+@define-color braqua	#8ec07c;
+@define-color white	#d2e0ec;
+@define-color bg2	#504945;
+@define-color my_dark_orange #af5550;
+@define-color workspace_color #a1c4d0;
+@define-color unfocused_color #c9dbde;
+@define-color unfocused_fg #1c150b;
+@define-color light_blue #608277;
+@define-color bar_background #000000;
+
+@define-color warning 	@bryellow;
+@define-color critical	@red;
+@define-color mode	@black;
+@define-color unfocused	@gray;
+@define-color focused	@light_blue;
+@define-color inactive	@purple;
+@define-color sound	@brpurple;
+@define-color network	@purple;
+@define-color memory	@braqua;
+@define-color cpu	@green;
+@define-color temp	@brgreen;
+@define-color layout	@bryellow;
+@define-color battery	@aqua;
+@define-color date	@black;
+@define-color time	@white;
+@define-color brightness	@my_dark_orange;
+/* Reset all styles */
+* {
+	border: none;
+	border-radius: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	box-shadow: none;
+	text-shadow: none;
+	icon-shadow: none;
+}
+
+/* The whole bar */
+#waybar {
+	background: @bar_background; /* #282828e0 */
+	color: @white;
+	font-size: 10pt;
+    font-family: 'Liberation Mono';
+
+	/*font-weight: bold;*/
+}
+
+/* Each module */
+#battery,
+#clock,
+#cpu,
+#language,
+#memory,
+#mode,
+#network,
+#pulseaudio,
+#temperature,
+#tray,
+#backlight,
+#idle_inhibitor,
+#disk,
+#user,
+#mpris {
+	padding-left: 8pt;
+	padding-right: 8pt;
+}
+
+/* Each critical module */
+#mode,
+#memory.critical,
+#cpu.critical,
+#temperature.critical,
+#battery.critical.discharging {
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+	animation-name: blink-critical;
+	animation-duration: 1s;
+}
+
+/* Each warning */
+#network.disconnected,
+#memory.warning,
+#cpu.warning,
+#temperature.warning,
+#battery.warning.discharging {
+	color: @warning;
+}
+
+/* And now modules themselves in their respective order */
+
+/* Current sway mode (resize etc) */
+#mode {
+	color: @white;
+	background: @mode;
+}
+
+/* Workspaces stuff */
+#workspaces button {
+	/*font-weight: bold;*/
+	padding-left: 2pt;
+	padding-right: 2pt;
+	color: @unfocused_fg;
+	background: @unfocused_color;
+}
+
+/* Inactive (on unfocused output) */
+#workspaces button.visible {
+	color: @white;
+	background: @workspace_color;
+}
+
+/* Active (on focused output) */
+#workspaces button.focused {
+	color: @bar_background;
+	background: @workspace_color;
+}
+
+/* Contains an urgent window */
+#workspaces button.urgent {
+	color: @black;
+	background: @warning;
+}
+
+/* Style when cursor is on the button */
+#workspaces button:hover {
+	background: @black;
+	color: @bar_background;
+}
+
+#window {
+	margin-right: 35pt;
+	margin-left: 35pt;
+}
+
+#pulseaudio {
+	background: @bar_background;
+	color: @white;
+}
+
+#backlight{
+	background: @bar_background;
+	color: @white;
+}
+
+#network {
+	background: @bar_background;
+	color: @white;
+}
+
+#memory {
+	background: @bar_background;
+	color: @white;
+}
+
+#cpu {
+	background: @bar_background;
+	color: @white;
+}
+
+#temperature {
+	background: @bar_background;
+	color: @white;
+}
+
+#language {
+	background: @bar_background;
+	color: @white;
+}
+
+#battery {
+	background: @bar_background;
+	color: @white;
+}
+
+#tray {
+	background: @bar_background;
+}
+
+#clock.date {
+	background: @bar_background;
+	color: @white;
+}
+
+#clock.time {
+	background: @bar_background;
+	color: @white;
+}
+
